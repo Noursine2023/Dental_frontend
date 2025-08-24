@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
-
+import {environment} from '../environments/environment'
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -20,8 +20,7 @@ export class AppComponent {
   isLoading = false;
 
   private apiUrl = 'https://noursine-dental-segmentation-detection-api.hf.space/predict/';
-  private bearerToken = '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';
-
+  private bearerToken = environment.hfToken;
   constructor(private http: HttpClient) {}
 
   onFileSelected(event: any) {

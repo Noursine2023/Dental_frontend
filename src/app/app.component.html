@@ -1,0 +1,38 @@
+<div class="container">
+  <h1 class="title">🦷 Dental X-ray Segmentation 🦷</h1>
+  <!-- Model Selection -->
+  <div class="section">
+    <label class="label">Choose Model:</label>
+    <div class="radio-group">
+      <label class="radio-option">
+        <input type="radio" name="model" value="yolo" [(ngModel)]="selectedModel" />
+        YOLO
+      </label>
+      <label class="radio-option">
+        <input type="radio" name="model" value="detectron" [(ngModel)]="selectedModel" />
+        Detectron
+      </label>
+    </div>
+  </div>
+
+  <!-- File Upload -->
+  <div class="section">
+    <input type="file" (change)="onFileSelected($event)" />
+    <div *ngIf="inputImage" class="preview">
+      <h3>📷 Input Image Preview:</h3>
+      <img [src]="inputImage" />
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="section">
+    <button class="submit-button" (click)="onSubmit()" [disabled]="!selectedFile || isLoading">
+      {{ isLoading ? 'Processing...' : 'Submit' }}
+    </button>
+  </div>
+
+  <!-- Segmentation Result -->
+  <div class="section" *ngIf="imageResult">
+    <h3>🧠 Segmentation Result:</h3>
+    <img [src]="'data:image/jpeg;base64,' + imageResult" class="result-img" />
+  </div>
